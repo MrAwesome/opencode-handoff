@@ -163,6 +163,7 @@ export default Plugin.define({
             location: { directory: sessionDir },
             metadata: {
               handoff: "implementer",
+              handoffParent: parent.id,
               ...(usedWorktree ? { worktree: usedWorktree } : {}),
             },
           })

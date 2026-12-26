@@ -23,6 +23,7 @@ In an investigation session:
 
 - Handoff document: `~/.opencode/tmp/handoff-docs/<repo>/<slug>.md`
 - Implementer session title: `Handoff: <descriptive title>`
+- Session switching: only the TUI currently viewing the source (investigation) session opens the new implementer session; other instances ignore it.
 - Worktree: created when on `master`/`sdlgpu` (unless already in one), when another handoff session exists in the repo, or when a worktree name is supplied; an existing named worktree is reused.
 - Document format and rationale live in `docs/` (reference only, not loaded at runtime).
 
