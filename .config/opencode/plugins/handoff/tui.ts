@@ -1,5 +1,9 @@
 import { Plugin } from "@opencode/plugin/tui"
 
+function trimPath(value: string) {
+  return value.replace(/[\\/]+$/, "")
+}
+
 export default Plugin.define({
   id: "handoff.tui",
   setup(context) {
@@ -22,6 +26,17 @@ export default Plugin.define({
         .catch(() => undefined)
         .then(() => {
           if (!viewing(parentID)) return
+
+          const parentDir =
+            context.data.session.get(parentID)?.location.directory ?? context.location.directory
+          const sessionDir = event.data.location.directory
+          const sameLocation = trimPath(parentDir) === trimPath(sessionDir)
+
+          if (!sameLocation && context.ui.tabs.enabled()) {
+            context.ui.tabs.open(sessionID)
+            return
+          }
+
           context.ui.router.navigate({ type: "session", sessionID })
           if (context.ui.tabs.enabled()) {
             context.ui.tabs.focus(sessionID)
